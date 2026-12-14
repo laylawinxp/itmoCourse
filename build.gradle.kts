@@ -38,7 +38,7 @@ tasks.withType<Test>().configureEach {
     }
 
     extensions.configure<JacocoTaskExtension> {
-        destinationFile = layout.buildDirectory.file("jacoco/${name}.exec").get().asFile
+        setDestinationFile(layout.buildDirectory.file("jacoco/${name}.exec").get().asFile)
     }
 
     reports {
