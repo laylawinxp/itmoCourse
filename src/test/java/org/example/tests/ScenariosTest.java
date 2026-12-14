@@ -4,8 +4,10 @@ import org.example.tests.models.User;
 import org.example.tests.models.UserFactory;
 import org.example.tests.pages.LoginPage;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+@Tag("ui")
 public class ScenariosTest extends BaseTest {
 
     @Test

@@ -7,6 +7,7 @@ import org.example.tests.models.UserFactory;
 import org.example.tests.pages.LoginPage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.TestFactory;
 
 import java.time.Duration;
@@ -15,6 +16,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Tag("ui")
 public class InventoryDynamicTest extends BaseTest {
 
     @TestFactory

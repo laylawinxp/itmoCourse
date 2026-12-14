@@ -8,6 +8,7 @@ import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Tag("ui")
 @Tag("login")
 @DisplayName("Тесты авторизации")
 public class LoginTest extends BaseTest {

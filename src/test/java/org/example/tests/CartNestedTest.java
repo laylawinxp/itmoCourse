@@ -6,6 +6,7 @@ import org.example.tests.pages.InventoryPage;
 import org.example.tests.pages.LoginPage;
 import org.junit.jupiter.api.*;
 
+@Tag("ui")
 @DisplayName("Тесты корзины (Nested)")
 public class CartNestedTest extends BaseTest {
 

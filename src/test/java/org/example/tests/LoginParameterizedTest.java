@@ -4,11 +4,13 @@ import org.example.tests.models.User;
 import org.example.tests.models.UserFactory;
 import org.example.tests.pages.LoginPage;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.stream.Stream;
 
+@Tag("ui")
 public class LoginParameterizedTest extends BaseTest {
 
     static Stream<User> validUsers() {
