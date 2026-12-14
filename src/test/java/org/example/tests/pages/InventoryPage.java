@@ -43,6 +43,6 @@ public class InventoryPage implements Loadable<InventoryPage> {
 
     public CartPage openCart() {
         cartLink.click();
-        return new CartPage();
+        return new CartPage().isLoaded();
     }
 }

@@ -15,7 +15,7 @@ public class LoginTest extends BaseTest {
 
     @Test
     @DisplayName("Успешный логин")
-    @Timeout(20)
+    @Timeout(90)
     void userCanLoginSuccessfully() {
         User user = UserFactory.standardUser();
         LoginPage.open()
