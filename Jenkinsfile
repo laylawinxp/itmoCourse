@@ -192,7 +192,7 @@ pipeline {
                     artifacts: 'build/reports/**/*,build/test-results/**/*,build/allure-results/**/*',
                     allowEmptyArchive: true,
                     fingerprint: true,
-                    onlyIfSuccess: false
+                    onlyIfSuccessful: false
                 )
             }
         }
