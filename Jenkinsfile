@@ -25,12 +25,13 @@ pipeline {
             sortMode: 'DESCENDING_SMART',
             description: 'Branch to build'
         )
-        choice(name: 'BROWSER', choices: ['chrome', 'firefox', 'edge'], description: 'Browser for UI tests')
+        choice(name: 'BROWSER', choices: ['chrome', 'firefox', 'opera'], description: 'Browser for UI tests')
         booleanParam(name: 'HEADLESS', defaultValue: true, description: 'Run browser headless')
         choice(name: 'TEST_SCOPE', choices: ['all', 'ui', 'api'], description: 'Test scope')
         string(name: 'RETRY_COUNT', defaultValue: '2', description: 'Retry count on failure')
         booleanParam(name: 'USE_SELENOID', defaultValue: true, description: 'Run UI tests via Selenoid')
         string(name: 'SELENOID_URL', defaultValue: 'http://192.168.0.102:4444/wd/hub', description: 'Selenoid URL')
+        string(name: 'BROWSER_VERSION', defaultValue: '128.0', description: 'Browser version in Selenoid')
         booleanParam(name: 'GENERATE_ALLURE', defaultValue: true, description: 'Generate Allure report')
         string(name: 'MAIL_TO', defaultValue: 'laylawinxp@mail.ru', description: 'Email recipient')
     }
@@ -40,6 +41,7 @@ pipeline {
         SELENIDE_BROWSER = "${params.BROWSER}"
         SELENIDE_HEADLESS = "${params.HEADLESS}"
         SELENOID_URL_ENV = "${params.SELENOID_URL}"
+        BROWSER_VERSION_ENV = "${params.BROWSER_VERSION}"
         MAIL_FROM = 'laylawinxp@mail.ru'
     }
 
@@ -97,7 +99,7 @@ pipeline {
                                     script {
                                         def selenoidArgs = ""
                                         if (params.USE_SELENOID) {
-                                            selenoidArgs = "-Dselenide.remote=${env.SELENOID_URL_ENV} -Dselenide.browser=${SELENIDE_BROWSER} -Dselenide.headless=${SELENIDE_HEADLESS}"
+                                            selenoidArgs = "-Dselenide.remote=${env.SELENOID_URL_ENV} -Dselenide.browser=${SELENIDE_BROWSER} -Dselenide.browserVersion=${env.BROWSER_VERSION_ENV} -Dselenide.headless=${SELENIDE_HEADLESS}"
                                         } else {
                                             selenoidArgs = "-Dselenide.browser=${SELENIDE_BROWSER} -Dselenide.headless=${SELENIDE_HEADLESS}"
                                         }
@@ -142,14 +144,7 @@ pipeline {
             }
             post {
                 always {
-                    publishHTML(target: [
-                        allowMissing: true,
-                        alwaysLinkToLastBuild: true,
-                        keepAll: true,
-                        reportDir: 'build/reports/jacoco/test/html',
-                        reportFiles: 'index.html',
-                        reportName: 'JaCoCo Coverage Report'
-                    ])
+                    archiveArtifacts artifacts: 'build/reports/jacoco/test/html/**', fingerprint: true, allowEmptyArchive: true
                 }
             }
         }
@@ -199,9 +194,6 @@ pipeline {
     }
 
     post {
-        always {
-            recordCoverage(tools: [[parser: 'JACOCO', pattern: '**/build/reports/jacoco/**/*.xml']])
-        }
         success {
             emailext(
                 from: env.MAIL_FROM,

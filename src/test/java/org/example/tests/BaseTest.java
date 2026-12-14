@@ -14,6 +14,7 @@ public abstract class BaseTest {
     static void setup() {
         Configuration.baseUrl = "https://www.saucedemo.com";
         Configuration.browser = System.getProperty("selenide.browser", "chrome");
+        Configuration.browserVersion = System.getProperty("selenide.browserVersion", "128.0");
         Configuration.browserSize = "1920x1080";
         Configuration.timeout = 30000;
         Configuration.headless = Boolean.parseBoolean(System.getProperty("selenide.headless", "false"));
@@ -21,15 +22,12 @@ public abstract class BaseTest {
         String remote = System.getProperty("selenide.remote");
         if (remote != null && !remote.isBlank()) {
             Configuration.remote = remote;
-        }
-
-        Configuration.browserCapabilities.setCapability("selenoid:options", Map.of(
-                "enableVNC", true,
-                "enableVideo", false,
-                "name", "jenkins-" + System.getenv().getOrDefault("BUILD_NUMBER", "local")
-        ));
-
-        if (remote == null || remote.isBlank()) {
+            Configuration.browserCapabilities.setCapability("selenoid:options", Map.of(
+                    "enableVNC", true,
+                    "enableVideo", false,
+                    "name", "jenkins-" + System.getenv().getOrDefault("BUILD_NUMBER", "local")
+            ));
+        } else {
             Configuration.browserCapabilities.setCapability("goog:chromeOptions",
                     Map.of("args", List.of(
                             "--no-sandbox",
@@ -40,6 +38,7 @@ public abstract class BaseTest {
                     )));
         }
     }
+
     @AfterEach
     void tearDown() {
         Selenide.clearBrowserCookies();
